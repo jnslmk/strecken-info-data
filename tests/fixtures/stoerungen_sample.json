@@ -1,0 +1,239 @@
+[
+  {
+    "key": "BZI_10290",
+    "cause": "Störung am Fahrweg",
+    "subcause": "Brückenbeschädigung",
+    "text": "Brückenneubau erforderlich",
+    "wirkungenMitVerkehrsarten": [
+      {
+        "wirkung": "TEILAUSFALL",
+        "verkehrsarten": [
+          "SPNV",
+          "SGV"
+        ]
+      }
+    ],
+    "gleisEinschraenkung": "SCHWER",
+    "zeitraum": {
+      "beginn": "2025-03-19T19:10:57",
+      "ende": "2026-12-31T14:00:00"
+    },
+    "tageszeit": "Mittags",
+    "betriebsstellen": [],
+    "leidisIncidents": [
+      {
+        "key": 146,
+        "date": "2025-03-01"
+      },
+      {
+        "key": 133,
+        "date": "2025-04-01"
+      },
+      {
+        "key": 118,
+        "date": "2025-05-01"
+      },
+      {
+        "key": 671,
+        "date": "2025-06-29"
+      },
+      {
+        "key": 133,
+        "date": "2025-08-01"
+      },
+      {
+        "key": 70,
+        "date": "2025-09-01"
+      },
+      {
+        "key": 188,
+        "date": "2025-10-01"
+      },
+      {
+        "key": 60,
+        "date": "2025-12-14"
+      },
+      {
+        "key": 86,
+        "date": "2026-04-01"
+      },
+      {
+        "key": 50,
+        "date": "2026-05-01"
+      },
+      {
+        "key": 48,
+        "date": "2026-06-01"
+      },
+      {
+        "key": 68,
+        "date": "2026-07-01"
+      },
+      {
+        "key": 44,
+        "date": "2026-08-01"
+      },
+      {
+        "key": 42,
+        "date": "2026-09-01"
+      },
+      {
+        "key": 40,
+        "date": "2026-10-01"
+      }
+    ],
+    "abschnitte": [
+      {
+        "von": {
+          "ril100": "EEK",
+          "langname": "Erndtebrück"
+        },
+        "bis": {
+          "ril100": "EBLB",
+          "langname": "Bad Berleburg"
+        },
+        "streckennummer": 2871
+      },
+      {
+        "von": {
+          "ril100": "EBLB",
+          "langname": "Bad Berleburg"
+        },
+        "bis": {
+          "ril100": "EEK",
+          "langname": "Erndtebrück"
+        },
+        "streckennummer": 2871
+      }
+    ],
+    "regionen": [],
+    "koordinaten": [],
+    "sammelmeldung": false,
+    "regionalbereiche": [
+      "WEST"
+    ],
+    "geschlossen": false,
+    "referenzZeitpunktFuerAblauf": "2026-12-23T20:27:22.723226104",
+    "abgelaufen": false
+  },
+  {
+    "key": "BZI_33008",
+    "cause": "Störung am Fahrweg",
+    "subcause": "Hindernis im/am Gleis",
+    "text": "Dachsbau unter dem Gleisbett.",
+    "wirkungenMitVerkehrsarten": [
+      {
+        "wirkung": "AUSFALL",
+        "verkehrsarten": [
+          "SPNV"
+        ]
+      },
+      {
+        "wirkung": "UMLEITUNG",
+        "verkehrsarten": [
+          "SGV"
+        ]
+      }
+    ],
+    "gleisEinschraenkung": "SCHWER",
+    "zeitraum": {
+      "beginn": "2026-10-03T15:40:06",
+      "ende": "2026-12-31T14:00:00"
+    },
+    "tageszeit": "Mittags",
+    "betriebsstellen": [
+      {
+        "ril100": "EARE",
+        "langname": "Ardey"
+      },
+      {
+        "ril100": "EFRM",
+        "langname": "Frömern"
+      },
+      {
+        "ril100": "EIPU",
+        "langname": "Unna Industriepark"
+      },
+      {
+        "ril100": "EVWU",
+        "langname": "Unna VEW"
+      }
+    ],
+    "leidisIncidents": [
+      {
+        "key": 2852,
+        "date": "2026-10-01"
+      }
+    ],
+    "abschnitte": [],
+    "regionen": [],
+    "koordinaten": [
+      {
+        "x": 860191.342160431,
+        "y": 6706887.0560870785
+      },
+      {
+        "x": 859651.7289104181,
+        "y": 6716453.654137133
+      }
+    ],
+    "sammelmeldung": false,
+    "regionalbereiche": [
+      "WEST"
+    ],
+    "geschlossen": false,
+    "referenzZeitpunktFuerAblauf": "2026-12-23T20:27:22.723226104",
+    "abgelaufen": false
+  },
+  {
+    "key": "BZI_33033",
+    "cause": "Störung am Fahrweg",
+    "subcause": "Gleislagefehler",
+    "text": "La 70 im Gleis LSAD>LCBO von km 30,4 bis 29,7\n\nMaschineller Einsatz erforderlich. Derzeit können wir noch keinen Beseitigungstermin nennen. \n\n",
+    "wirkungenMitVerkehrsarten": [
+      {
+        "wirkung": "FAHRZEITVERLAENGERUNG",
+        "verkehrsarten": [
+          "SPFV",
+          "SPNV",
+          "SGV"
+        ]
+      }
+    ],
+    "gleisEinschraenkung": "LEICHT",
+    "zeitraum": {
+      "beginn": "2026-10-04T13:00:16",
+      "ende": "2027-01-12T23:59:59"
+    },
+    "tageszeit": "Tagesende",
+    "betriebsstellen": [],
+    "leidisIncidents": [
+      {
+        "key": 782,
+        "date": "2026-11-01"
+      }
+    ],
+    "abschnitte": [
+      {
+        "von": {
+          "ril100": "LSAD",
+          "langname": "Sachsendorf (b Calbe)"
+        },
+        "bis": {
+          "ril100": "LCBO",
+          "langname": "Calbe (Saale) Ost"
+        },
+        "streckennummer": 6403
+      }
+    ],
+    "regionen": [],
+    "koordinaten": [],
+    "sammelmeldung": false,
+    "regionalbereiche": [
+      "SUEDOST"
+    ],
+    "geschlossen": false,
+    "referenzZeitpunktFuerAblauf": "2026-12-23T20:27:22.723226104",
+    "abgelaufen": false
+  }
+]

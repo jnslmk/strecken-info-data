@@ -1,0 +1,88 @@
+[project]
+name = "strecken-info-data"
+version = "0.1.0"
+description = "Archiver for DB InfraGO strecken-info.de disruptions and construction possessions to monthly Parquet on HuggingFace Hub"
+readme = "README.md"
+authors = [
+    { name = "jnslmk-t3-agent[bot]", email = "358047574+jnslmk-t3-agent[bot]@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.29.0",
+    "huggingface-hub>=2.8.0",
+    "pyarrow>=27.0.0",
+    "websockets>=17.4",
+]
+
+[project.scripts]
+strecken-info-data = "strecken_info_data.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [{ include-group = "lint" }, { include-group = "test" }]
+lint = [
+    "ruff>=0.17.8",
+    "ty>=1.5.0",
+]
+test = [
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+]
+
+[tool.uv]
+default-groups = ["dev"]
+
+[tool.ruff]
+target-version = "py312"
+preview = false
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    "COM812",  # Formatter owns trailing commas
+    "CPY001",  # Per-file copyright notices are not required
+    "ISC001",  # Avoid formatter/string-concatenation conflict
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "PLR2004"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+docstring-code-format = true
+
+[tool.ty.terminal]
+error-on-warning = true
+
+[tool.ty.environment]
+python-version = "3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = [
+    "-ra",
+    "--strict-markers",
+    "--strict-config",
+    "--cov=strecken_info_data",
+    "--cov-report=term-missing",
+    "--cov-fail-under=80",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["src/strecken_info_data"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "if TYPE_CHECKING:",
+    "if __name__ == .__main__.:",
+]

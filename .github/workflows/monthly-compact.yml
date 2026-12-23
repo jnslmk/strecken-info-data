@@ -1,0 +1,75 @@
+name: Monthly Compaction
+
+on:
+  schedule:
+    # 2nd day of each month at 04:23 UTC — compacts the previous month's Parquet files
+    - cron: "23 4 2 * *"
+  workflow_dispatch:
+    inputs:
+      month:
+        description: "Month to compact (YYYY-MM). Defaults to previous UTC month."
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: monthly-compaction
+  cancel-in-progress: false
+
+jobs:
+  compact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Sync runtime dependencies
+        run: uv sync --locked --no-dev
+
+      - name: Resolve target month
+        id: month
+        env:
+          INPUT_MONTH: ${{ inputs.month }}
+        run: |
+          if [ -n "$INPUT_MONTH" ]; then
+            echo "value=$INPUT_MONTH" >> "$GITHUB_OUTPUT"
+          else
+            prev_month=$(date -u -d "$(date -u +%Y-%m-01) -1 day" +%Y-%m)
+            echo "value=$prev_month" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Compact stoerungen and baustellen for target month
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_REPO_ID: ${{ vars.HF_REPO_ID || secrets.HF_REPO_ID }}
+          HF_PRIVATE: ${{ vars.HF_PRIVATE || 'true' }}
+          TARGET_MONTH: ${{ steps.month.outputs.value }}
+        run: |
+          set -euo pipefail
+          for ds in stoerungen baustellen; do
+            echo "Compacting ${ds} for ${TARGET_MONTH}..."
+            uv run --locked --no-sync strecken-info-data compact \
+              --dataset "$ds" \
+              --month "$TARGET_MONTH" \
+              --input-dir monthly_processed_data \
+              --output-dir monthly_processed_data \
+              --upload
+          done
+
+      - name: Write failure summary
+        if: failure()
+        run: |
+          {
+            echo "## Monthly Compaction Failed (${{ steps.month.outputs.value }})"
+            echo ""
+            echo "- **Run:** ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+            echo "- **Time (UTC):** $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          } >> "$GITHUB_STEP_SUMMARY"

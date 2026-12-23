@@ -1,0 +1,146 @@
+[
+  {
+    "streckennummern": [
+      6512
+    ],
+    "richtung": "GEGEN_KILOMETRIERUNG",
+    "regionen": [
+      "SUEDOST"
+    ],
+    "baustellenID": "40237.1",
+    "wirkung": "SONSTIGES",
+    "gleisEinschraenkung": "LEICHT",
+    "arbeiten": "Gleiserneuerung mit BR, PSS und TE",
+    "zeitraum": {
+      "beginn": "2026-12-13T00:00:00",
+      "ende": "2027-12-11T23:59:00"
+    },
+    "gueltigkeiten": [
+      {
+        "vonDatum": "2026-12-13",
+        "bisDatum": "2027-12-11",
+        "wochentage": [
+          "MONTAG",
+          "DIENSTAG",
+          "MITTWOCH",
+          "DONNERSTAG",
+          "FREITAG",
+          "SAMSTAG",
+          "SONNTAG"
+        ],
+        "vonUhrzeit": "00:00:00",
+        "bisUhrzeit": "23:59:00"
+      }
+    ],
+    "langnameVon": "Rathenow",
+    "langnameBis": "Rathenow",
+    "ril100Von": "LRW",
+    "ril100Bis": "LRW",
+    "koordinaten": {
+      "von": {
+        "x": 1375322.1469018436,
+        "y": 6909183.611560354
+      },
+      "bis": {
+        "x": 1375322.1469018436,
+        "y": 6909183.611560354
+      }
+    }
+  },
+  {
+    "streckennummern": [
+      6512
+    ],
+    "richtung": "GEGEN_KILOMETRIERUNG",
+    "regionen": [
+      "SUEDOST"
+    ],
+    "baustellenID": "40237.4",
+    "wirkung": "ABWEICHUNG_VOM_FPL",
+    "gleisEinschraenkung": "LEICHT",
+    "arbeiten": "Gleiserneuerung mit BR, PSS und TE",
+    "zeitraum": {
+      "beginn": "2026-12-13T00:00:00",
+      "ende": "2027-12-11T23:59:00"
+    },
+    "gueltigkeiten": [
+      {
+        "vonDatum": "2026-12-13",
+        "bisDatum": "2027-12-11",
+        "wochentage": [
+          "MONTAG",
+          "DIENSTAG",
+          "MITTWOCH",
+          "DONNERSTAG",
+          "FREITAG",
+          "SAMSTAG",
+          "SONNTAG"
+        ],
+        "vonUhrzeit": "00:00:00",
+        "bisUhrzeit": "23:59:00"
+      }
+    ],
+    "langnameVon": "Rathenow",
+    "langnameBis": "Rathenow",
+    "ril100Von": "LRW",
+    "ril100Bis": "LRW",
+    "koordinaten": {
+      "von": {
+        "x": 1375322.1469018436,
+        "y": 6909183.611560354
+      },
+      "bis": {
+        "x": 1375322.1469018436,
+        "y": 6909183.611560354
+      }
+    }
+  },
+  {
+    "streckennummern": [
+      6512
+    ],
+    "richtung": "BEIDE",
+    "regionen": [
+      "SUEDOST"
+    ],
+    "baustellenID": "40237.5",
+    "wirkung": "TOTALSPERRUNG",
+    "gleisEinschraenkung": "SCHWER",
+    "arbeiten": "Gleiserneuerung mit BR, PSS und TE",
+    "zeitraum": {
+      "beginn": "2026-12-13T00:00:00",
+      "ende": "2027-12-11T23:59:00"
+    },
+    "gueltigkeiten": [
+      {
+        "vonDatum": "2026-12-13",
+        "bisDatum": "2027-12-11",
+        "wochentage": [
+          "MONTAG",
+          "DIENSTAG",
+          "MITTWOCH",
+          "DONNERSTAG",
+          "FREITAG",
+          "SAMSTAG",
+          "SONNTAG"
+        ],
+        "vonUhrzeit": "00:00:00",
+        "bisUhrzeit": "23:59:00"
+      }
+    ],
+    "langnameVon": "Rathenow",
+    "langnameBis": "Rathenow DB-Grenze",
+    "ril100Von": "LRW",
+    "ril100Bis": "LRWD",
+    "koordinaten": {
+      "von": {
+        "x": 1375322.1469018436,
+        "y": 6909183.611560354
+      },
+      "bis": {
+        "x": 1376607.3032722285,
+        "y": 6909380.5511555355
+      }
+    }
+  }
+]

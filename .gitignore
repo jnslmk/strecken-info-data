@@ -1,0 +1,16 @@
+# Python & uv
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.coverage
+coverage.xml
+htmlcov/
+.pytest_cache/
+.ruff_cache/
+
+# Local environment & data outputs
+.env
+data/
+monthly_processed_data/
+raw_snapshots/

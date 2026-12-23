@@ -1,0 +1,86 @@
+name: Archive Stoerungen
+
+on:
+  schedule:
+    # Every 30 minutes at offset minutes to avoid top-of-hour CI queue spikes
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Fetch and write locally without uploading to HuggingFace"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: archive-stoerungen
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Sync runtime dependencies
+        run: uv sync --locked --no-dev
+
+      - name: Validate HuggingFace configuration
+        if: ${{ inputs.dry_run != true }}
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_REPO_ID: ${{ vars.HF_REPO_ID || secrets.HF_REPO_ID }}
+        run: |
+          if [ -z "$HF_TOKEN" ] || [ -z "$HF_REPO_ID" ]; then
+            echo "::error::HF_TOKEN secret and HF_REPO_ID variable/secret must be configured."
+            exit 1
+          fi
+
+      - name: Fetch and archive stoerungen (with retry)
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_REPO_ID: ${{ vars.HF_REPO_ID || secrets.HF_REPO_ID }}
+          HF_PRIVATE: ${{ vars.HF_PRIVATE || 'true' }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          extra_flags="--upload"
+          if [ "$DRY_RUN" = "true" ]; then
+            extra_flags="--dry-run"
+          fi
+
+          for attempt in 1 2 3; do
+            echo "Attempt ${attempt}/3..."
+            if uv run --locked --no-sync strecken-info-data fetch \
+              --dataset stoerungen \
+              --output-dir monthly_processed_data \
+              $extra_flags; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              echo "::warning::Attempt ${attempt} failed; retrying in 20s..."
+              sleep 20
+            fi
+          done
+          echo "::error::Failed to archive stoerungen after 3 attempts."
+          exit 1
+
+      - name: Write failure summary
+        if: failure()
+        run: |
+          {
+            echo "## Archive Stoerungen Failed"
+            echo ""
+            echo "- **Run:** ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+            echo "- **Time (UTC):** $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "- Check the step logs above for API schema, websocket revision, or HuggingFace Hub errors."
+          } >> "$GITHUB_STEP_SUMMARY"
