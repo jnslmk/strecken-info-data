@@ -49,7 +49,7 @@ jobs:
       - name: Compact stoerungen and baustellen for target month
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
-          HF_REPO_ID: ${{ vars.HF_REPO_ID || secrets.HF_REPO_ID }}
+          HF_REPO_ID: ${{ vars.HF_REPO_ID || secrets.HF_REPO_ID || 'bliablblaua/strecken-info-data' }}
           HF_PRIVATE: ${{ vars.HF_PRIVATE || 'false' }}
           TARGET_MONTH: ${{ steps.month.outputs.value }}
         run: |

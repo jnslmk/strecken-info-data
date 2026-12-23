@@ -42,7 +42,7 @@ jobs:
         if: ${{ inputs.dry_run != true }}
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
-          HF_REPO_ID: ${{ vars.HF_REPO_ID || secrets.HF_REPO_ID }}
+          HF_REPO_ID: ${{ vars.HF_REPO_ID || secrets.HF_REPO_ID || 'bliablblaua/strecken-info-data' }}
         run: |
           if [ -z "$HF_TOKEN" ] || [ -z "$HF_REPO_ID" ]; then
             echo "::error::HF_TOKEN secret and HF_REPO_ID variable/secret must be configured."
@@ -52,7 +52,7 @@ jobs:
       - name: Fetch and archive baustellen (with retry)
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
-          HF_REPO_ID: ${{ vars.HF_REPO_ID || secrets.HF_REPO_ID }}
+          HF_REPO_ID: ${{ vars.HF_REPO_ID || secrets.HF_REPO_ID || 'bliablblaua/strecken-info-data' }}
           HF_PRIVATE: ${{ vars.HF_PRIVATE || 'false' }}
           DRY_RUN: ${{ inputs.dry_run }}
         run: |
@@ -83,7 +83,7 @@ jobs:
         if: ${{ inputs.include_streckenruhen == true }}
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
-          HF_REPO_ID: ${{ vars.HF_REPO_ID || secrets.HF_REPO_ID }}
+          HF_REPO_ID: ${{ vars.HF_REPO_ID || secrets.HF_REPO_ID || 'bliablblaua/strecken-info-data' }}
           HF_PRIVATE: ${{ vars.HF_PRIVATE || 'false' }}
           DRY_RUN: ${{ inputs.dry_run }}
         run: |
