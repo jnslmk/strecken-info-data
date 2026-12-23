@@ -49,7 +49,7 @@ jobs:
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           HF_REPO_ID: ${{ vars.HF_REPO_ID || secrets.HF_REPO_ID }}
-          HF_PRIVATE: ${{ vars.HF_PRIVATE || 'true' }}
+          HF_PRIVATE: ${{ vars.HF_PRIVATE || 'false' }}
           DRY_RUN: ${{ inputs.dry_run }}
         run: |
           set -euo pipefail
